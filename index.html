@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qorasuv Drive</title>
+<meta name="claude:search" content="3D mashina haydash simulyatori, o‘zbek tilida. Garajda mashina tanlanadi, shaharcha bo‘ylab erkin haydaladi, xarita va ob-havo bor. OpenStreetMap faylidan haqiqiy ko‘chalarni yuklash mumkin.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="menu" class="panel">
+  <h1>Qorasuv Drive</h1>
+  <button data-a="start">O‘yinni boshlash</button>
+  <button data-a="garage">Garaj</button>
+  <button data-a="map">Shahar xaritasi</button>
+  <button data-a="settings">Sozlamalar</button>
+</div>
+<div id="garage" class="side" hidden>
+  <h2>Garaj</h2>
+  <p>Sichqoncha yoki barmoq bilan aylantiring.</p>
+  <label>Kuzov <select id="body"><option value="0">Sedan</option><option value="1">Sport kupe</option><option value="2">Yo‘ltanlamas</option><option value="3">Mikroavtobus</option></select></label>
+  <label>Rang <input type="color" id="paint" value="#e8ecef"></label>
+  <label>Disk rangi <input type="color" id="rim" value="#b8bcc4"></label>
+  <button id="doors">Eshiklarni ochish</button>
+  <button id="hood">Kapotni ochish</button>
+  <button data-a="start">Haydash</button>
+  <button data-a="menu">Menyu</button>
+</div>
+<div id="settings" class="side" hidden>
+  <h2>Sozlamalar</h2>
+  <label>Uzatma <select id="trans"><option value="a">Avtomat</option><option value="m">Mexanika (Q / E)</option></select></label>
+  <label>Ob-havo <select id="weather"><option>ochiq</option><option>bulutli</option><option>yomg‘ir</option><option>qor</option><option>tuman</option></select></label>
+  <label>Vaqt <input type="range" id="time" min="0" max="24" step="0.1" value="9"></label>
+  <label>Haqiqiy vaqt va ob-havo <input type="checkbox" id="real" checked></label>
+  <label>Bo‘sh ko‘chalarga uy qo‘yish <input type="checkbox" id="fill" checked></label>
+  <label>Ovoz <input type="checkbox" id="sound" checked></label>
+  <label>Haqiqiy xarita (.osm fayl) <input type="file" id="osm" accept=".osm,.xml"></label>
+  <p>openstreetmap.org saytida Qorasuvni toping, Export tugmasi bilan faylni yuklab oling va shu yerda tanlang.</p>
+  <button data-a="menu">Menyu</button>
+</div>
+<div id="bigmap" class="panel" hidden>
+  <p>Manzilni belgilash uchun xaritani bosing.</p>
+  <input id="q" placeholder="Joy nomi, koordinata yoki Google Maps havolasi">
+  <div><button id="go">U yerga o‘tish</button> <button id="way">Yo‘l ko‘rsatish</button></div>
+  <small>Xarita ma’lumotlari © OpenStreetMap</small>
+  <div><select id="mosque"><option value="">Masjidlar yuklanmoqda</option></select> <button id="toMosque">Masjid yoniga borish</button></div>
+  <div><button id="setHome">Uyim shu yerda</button> <button id="goHome">Uyimga yo‘l</button></div>
+  <canvas id="map" width="600" height="600"></canvas>
+  <button data-a="start">Haydash</button>
+</div>
+<div id="hud" hidden>
+  <canvas id="mini" width="180" height="180"></canvas>
+  <div id="dash"><b id="spd">0</b> km/soat<br>Uzatma <b id="gear">P</b><br>Yoqilg‘i <meter id="fuel" min="0" max="100" low="20" value="100"></meter><br>Holat <meter id="hp" min="0" max="100" low="30" value="100"></meter><div id="msg"></div></div>
+  <div id="wheel"><i></i></div>
+  <div id="top"><button data-k="KeyC">Kamera</button><button data-k="KeyL">Faralar</button><button data-k="KeyZ">◀</button><button data-k="KeyX">▶</button><button data-k="KeyQ">Uzatma −</button><button data-k="KeyE">Uzatma +</button><button data-a="menu">Menyu</button></div>
+  <div id="touch"><span><button data-h="KeyA">⟸</button><button data-h="KeyD">⟹</button></span><span><button data-h="KeyS">Tormoz</button><button data-h="KeyW">Gaz</button></span></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
